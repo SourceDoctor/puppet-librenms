@@ -3,11 +3,15 @@ define librenms::fetch (
     Boolean $use = true,  # if false -> script will be removed
     String $script_name = $title,
     String $base_url = 'http://raw.githubusercontent.com/librenms/librenms-agent/master/snmp',
+    Optional[String] $target_dir = undef,
 ){
 
     include librenms
 
-    $snmpd_dir = $librenms::params::snmpd_dir
+    $destination = $target_dir ? {
+        undef   => $librenms::params::snmpd_dir,
+        default => $target_dir,
+    }
 
     $use_local_agents = $librenms::use_local_agents  # use local stored agent scripts (no remote sync)
 
@@ -18,7 +22,7 @@ define librenms::fetch (
     }
 
     if $use_local_agents {
-        file {"${snmpd_dir}/${script_name}":
+        file {"${destination}/${script_name}":
             ensure => $file_existance,
             owner  => 'root',
             group  => 'root',
@@ -26,7 +30,7 @@ define librenms::fetch (
             source => "puppet:///modules/librenms/scripts/${script_name}",
         }
     } else {
-        remote_file {"${snmpd_dir}/${script_name}":
+        remote_file {"${destination}/${script_name}":
           ensure => $file_existance,
           owner  => 'root',
           group  => 'root',

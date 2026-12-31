@@ -20,6 +20,7 @@ class librenms::application (
     Boolean $mailscanner = false,
     Boolean $mdadm = false,
     Boolean $memcached = false,
+    Boolean $munin = false,
     Boolean $mysql = false,
     Boolean $nfs_client = false,
     Boolean $nfs_server = false,
@@ -135,6 +136,10 @@ class librenms::application (
 
     if $memcached {
         include librenms::applications::memcached
+    }
+
+    if $munin {
+        include librenms::applications::munin
     }
 
     if $mysql {

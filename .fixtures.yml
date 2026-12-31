@@ -3,4 +3,9 @@
 ---
 fixtures:
   forge_modules:
-#     stdlib: "puppetlabs/stdlib"
+    stdlib:
+      repo: "puppetlabs/stdlib"
+      ref: "9.7.0"
+    remote_file:
+      repo: "lwf/remote_file"
+      ref: "1.1.3"
