@@ -77,6 +77,7 @@ class {'librenms::application':
   mdadm               => false,
   icecast             => false,
   memcached           => false,
+  munin               => false,
   mysql               => false,
   nfs_client          => false,
   nfs_server          => false,
@@ -132,6 +133,7 @@ class {'librenms::application':
 1. [Mailscanner](#mailscanner) - SNMP extend
 1. [Mdadm](#mdadm) - SNMP extend
 1. [Memcached](#memcached) - SNMP extend
+1. [Munin](#munin) - LibreNMS agent local check
 1. [MySQL](#mysql) - SNMP extend
 1. [NFS Client](#nfs-client) - SNMP extend
 1. [NFS Server](#nfs-server) - SNMP extend
@@ -387,6 +389,28 @@ class { 'librenms::applications::memcached':
 ```
 
 No further configurations needed.
+
+
+#### Munin
+
+Follow the [LibreNMS Munin guide](https://docs.librenms.org/Extensions/Applications/Munin/) to set up the agent first.
+Set `munin => true` in `librenms::application` or declare the class directly as shown below.
+
+```puppet
+class { 'librenms::applications::munin':
+  enabled => true,
+}
+```
+
+The module installs the local check at `/usr/lib/check_mk_agent/local/munin` and creates
+`/usr/share/munin/munin-scripts`. It uses the bundled check by default. Set `use_local_agents => false`
+in `librenms` to fetch the upstream check instead.
+
+Place your executable Munin plugins in `/usr/share/munin/munin-scripts`.
+The check runs each plugin once for values and once with `config` for its graph configuration.
+
+The application switch defaults to `false` and leaves Munin unmanaged. To remove the check
+and keep your plugins, declare `librenms::applications::munin` with `enabled => false`.
 
 
 #### MySQL

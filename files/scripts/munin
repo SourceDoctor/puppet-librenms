@@ -1,0 +1,11 @@
+#!/bin/sh
+# LibreNMS local check protocol: https://github.com/librenms/librenms-agent/blob/master/agent-local/munin
+export MUNIN_LIBDIR=/usr/share/munin
+cd "$MUNIN_LIBDIR/munin-scripts" || exit 0
+
+for plugin in *; do
+    [ -f "$plugin" ] && [ -x "$plugin" ] || continue
+    printf '<<<munin-%s>>>\n' "$plugin"
+    "./$plugin"
+    "./$plugin" config
+done
